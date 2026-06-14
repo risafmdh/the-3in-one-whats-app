@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>WhatsApp 3 Panel Viewer</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 64px;
+      overflow: hidden;
+      background: #0b141a;
+      color: white;
+      font-family: Arial, sans-serif;
+      user-select: none;
+    }
+
+    .toolbar {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-bottom: 1px solid #1f2c33;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #25d366;
+      color: #0b141a;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .brand-title { font-size: 18px; }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 22px;
+      background: #1f2c33;
+      color: white;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      min-width: 115px;
+    }
+
+    button:hover { background: #2a3942; }
+
+    button.active {
+      background: #25d366;
+      color: #0b141a;
+    }
+
+    .home-btn {
+      background: #e9edef;
+      color: #0b141a;
+    }
+
+    .wa1 { border-bottom: 5px solid #25d366; }
+    .wa2 { border-bottom: 5px solid #3b82f6; }
+    .wa3 { border-bottom: 5px solid #f59e0b; }
+
+    .log-btn { background: #334155; }
+    .lock-btn { background: #7f1d1d; }
+
+    .spacer { flex: 1; }
+
+    @media (max-width: 900px) {
+      .brand-title { display: none; }
+      button {
+        min-width: auto;
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="brand">
+      <div class="brand-badge">WA</div>
+      <span class="brand-title">3 Panel</span>
+    </div>
+
+    <button id="home" class="home-btn" onclick="setMode('home')">Menu</button>
+    <button id="focus1" class="wa1" onclick="setMode('focus1')">WhatsApp 1</button>
+    <button id="focus2" class="wa2" onclick="setMode('focus2')">WhatsApp 2</button>
+    <button id="focus3" class="wa3" onclick="setMode('focus3')">WhatsApp 3</button>
+
+    <div class="spacer"></div>
+
+    <button class="log-btn" onclick="openLogs()">Logs</button>
+    <button class="lock-btn" onclick="lockApp()">Lock</button>
+  </div>
+
+  <script>
+    const { ipcRenderer } = require("electron");
+
+    function setMode(mode) {
+      ipcRenderer.send("set-mode", mode);
+      updateActive(mode);
+    }
+
+    function openLogs() {
+      ipcRenderer.send("open-logs");
+    }
+
+    function lockApp() {
+      ipcRenderer.send("lock-app");
+    }
+
+    function updateActive(mode) {
+      ["home", "focus1", "focus2", "focus3"].forEach(id => {
+        document.getElementById(id).classList.remove("active");
+      });
+      document.getElementById(mode).classList.add("active");
+    }
+
+    ipcRenderer.on("mode-changed", (event, mode) => updateActive(mode));
+    updateActive("home");
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Unlock App</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0b141a;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .card {
+      width: 390px;
+      background: #111b21;
+      border: 1px solid #1f2c33;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #25d366;
+      color: #0b141a;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      margin-bottom: 18px;
+      font-size: 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: #aebac1;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #2a3942;
+      background: #0b141a;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus { border-color: #25d366; }
+
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #25d366;
+      color: #0b141a;
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .error {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #3b0d0d;
+      color: #ffb4b4;
+      font-size: 14px;
+    }
+
+    .hint {
+      margin-top: 18px;
+      color: #8696a0;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">WA</div>
+    <h1>App Locked</h1>
+    <p>Enter password to open the WhatsApp 3 Panel Viewer.</p>
+
+    <label>Password</label>
+    <input id="password" type="password" placeholder="Enter password" autofocus>
+
+    <button onclick="unlock()">Unlock</button>
+
+    <div id="error" class="error">Wrong password</div>
+    <div class="hint">Default password: riasf. Change it in config.json.</div>
+  </div>
+
+  <script>
+    const { ipcRenderer } = require("electron");
+
+    async function unlock() {
+      const password = document.getElementById("password").value;
+      const result = await ipcRenderer.invoke("check-password", password);
+
+      if (!result.ok) {
+        document.getElementById("error").style.display = "block";
+        document.getElementById("password").value = "";
+        document.getElementById("password").focus();
+      }
+    }
+
+    document.getElementById("password").addEventListener("keydown", function(event) {
+      if (event.key === "Enter") unlock();
+    });
+  </script>
+</body>
+</html>

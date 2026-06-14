@@ -1,0 +1,52 @@
+{
+  "name": "whatsapp-3-panel-viewer",
+  "version": "1.0.0",
+  "description": "WhatsApp 3 Panel Viewer with password lock",
+  "main": "main.js",
+  "author": "Riasf",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.riasf.whatsapp3panelviewer",
+    "productName": "WhatsApp 3 Panel Viewer",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "toolbar.html",
+      "lock.html",
+      "config.json",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WhatsApp 3 Panel Viewer"
+    }
+  }
+}
